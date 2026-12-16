@@ -37,6 +37,8 @@ dependencies {
 	runtimeOnly 'org.postgresql:postgresql:42.7.3'
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'net.bytebuddy:byte-buddy:1.17.5'
+	testImplementation 'net.bytebuddy:byte-buddy-agent:1.17.5'
 
 }
 
