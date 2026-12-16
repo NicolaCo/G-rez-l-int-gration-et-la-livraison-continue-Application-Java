@@ -39,3 +39,6 @@ out/
 ### OpenAPI Generator ###
 .openapi-generator/
 java-generated/
+
+### Result test files ###
+/test-results/
