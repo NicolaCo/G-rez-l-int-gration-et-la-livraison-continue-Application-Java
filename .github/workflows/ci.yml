@@ -2,11 +2,12 @@ name: CI_BACK
 
 on:
   push:
-    branches-ignore:
+    branches:
       - main
-#  pull_request:
-#    branches:
-#      - main
+      - setup
+  pull_request:
+    branches:
+      - main
 
 jobs:
   test:
