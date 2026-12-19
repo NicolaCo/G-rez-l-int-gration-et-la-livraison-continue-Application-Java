@@ -22,5 +22,17 @@ jobs:
       - run: java --version
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Build with Gradle
-        run: ./gradlew --no-daemon bootWar -x test
+      - name: Run tests
+        run: ./gradlew --no-daemon test
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          if-no-files-found: warn
+          path: |
+            build/test-results/
+            build/reports/tests/
+
+      # - name: Build with Gradle
+      #   run: ./gradlew --no-daemon bootWar -x test
