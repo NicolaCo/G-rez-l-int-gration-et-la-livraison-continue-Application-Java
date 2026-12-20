@@ -10,30 +10,12 @@ on:
       - main
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name:  Checkout sources
-        uses: actions/checkout@v6
-      - name:  Set up JDK 21
-        uses: actions/setup-java@v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-      - run: java --version
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-      - name: Run tests
-        run: ./gradlew --no-daemon test
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-reports
-          if-no-files-found: warn
-          path: |
-            build/test-results/
-            build/reports/tests/
-
-      # - name: Build with Gradle
-      #   run: ./gradlew --no-daemon bootWar -x test
+  ci:
+    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@setup
+    with:
+      runtime: java
+      java-version: '21'
+      test-command: ./gradlew --no-daemon test
+      report-paths: |
+        build/test-results/
+        build/reports/tests/
