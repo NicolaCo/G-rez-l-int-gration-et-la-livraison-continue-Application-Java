@@ -11,6 +11,9 @@ on:
 
 jobs:
   ci:
+    permissions:
+      contents: read
+      packages: write
     uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@setup
     with:
       runtime: java
@@ -19,3 +22,6 @@ jobs:
       report-paths: |
         build/test-results/
         build/reports/tests/
+      image-name: ghcr.io/nicolaco/workshop-organizer-app
+    secrets:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
