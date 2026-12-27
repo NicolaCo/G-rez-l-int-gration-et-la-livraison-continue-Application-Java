@@ -12,9 +12,11 @@ on:
 jobs:
   ci:
     permissions:
-      contents: read
+      contents: write
+      issues: write
+      pull-requests: write
       packages: write
-    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@setup
+    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@main
     with:
       runtime: java
       java-version: '21'
