@@ -48,6 +48,18 @@ To run correctly the application with docker after you building it with tag work
 docker compose up -d
 ```
 
+`docker-compose.yml` defines healthchecks for both services: PostgreSQL is checked with `pg_isready` and the application with `wget` on `http://127.0.0.1:8080/` (Swagger UI served by Tomcat). The application waits for the database to be healthy before starting (`depends_on: condition: service_healthy`).
+
+```bash
+# Check that both containers reach the "healthy" state
+docker compose ps
+
+# Follow the application logs
+docker compose logs -f app
+```
+
+PostgreSQL data is stored in the named volume `db-data`, mounted at `/var/lib/postgresql/data`. It survives `docker compose down`, but `docker compose down -v` deletes it.
+
 ## Configuration
 
 You can configure the application with these environment variables

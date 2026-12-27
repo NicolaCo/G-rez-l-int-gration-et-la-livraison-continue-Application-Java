@@ -1,0 +1,29 @@
+name: CI_BACK
+
+on:
+  push:
+    branches:
+      - main
+      - setup
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      packages: write
+    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@main
+    with:
+      runtime: java
+      java-version: '21'
+      test-command: ./gradlew --no-daemon test
+      report-paths: |
+        build/test-results/
+        build/reports/tests/
+      image-name: ghcr.io/nicolaco/workshop-organizer-app
+    secrets:
+      GHCR_WRITE_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
