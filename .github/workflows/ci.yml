@@ -3,8 +3,7 @@ name: CI_BACK
 on:
   push:
     branches:
-      - main
-      - setup
+      - '**'
   pull_request:
     branches:
       - main
